@@ -499,7 +499,7 @@ export function Sidebar({
             )}
           </div>
 
-          {/* 6. Account Settings */}
+          {/* 7. Account Settings */}
           <a
             href="#dashboard/account"
             className={`nav-item ${activeItemId === 'account' ? 'active' : ''}`}

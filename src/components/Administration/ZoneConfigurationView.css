@@ -1,0 +1,721 @@
+/* ==========================================================================
+   ZONE CONFIGURATION VIEW (View Details & Edit Zone)
+   ========================================================================== */
+
+.zone-config-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* Top Header Bar */
+.zone-config-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 4px;
+}
+
+.zone-config-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zone-config-back-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.zone-config-back-btn:hover {
+  background: color-mix(in srgb, var(--text-main, #0f172a) 6%, transparent);
+}
+
+.zone-config-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+}
+
+.zone-config-mode-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.zone-config-mode-badge.view {
+  background: color-mix(in srgb, var(--primary, #2563eb) 12%, transparent);
+  color: var(--primary, #2563eb);
+}
+
+.zone-config-mode-badge.edit {
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+  color: #d97706;
+}
+
+.zone-config-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zone-config-switch-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light, #cbd5e1);
+  background: transparent;
+  color: var(--text-main, #0f172a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.zone-config-switch-edit-btn:hover {
+  border-color: var(--primary, #2563eb);
+  color: var(--primary, #2563eb);
+  background: color-mix(in srgb, var(--primary, #2563eb) 8%, transparent);
+}
+
+.zone-config-settings-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.zone-config-settings-btn:hover {
+  background: color-mix(in srgb, var(--text-main, #0f172a) 6%, transparent);
+  color: var(--text-main, #0f172a);
+}
+
+/* Split Grid */
+.zone-config-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .zone-config-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.zone-config-panel {
+  background: var(--brand-card-surface, var(--bg-card));
+  border: var(--card-border, 1px solid var(--border-light));
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--card-shadow, 0 2px 10px rgba(0, 0, 0, 0.04));
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 687px;
+  min-height: 687px;
+  max-height: 687px;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Left Panel Header */
+.zone-config-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.zone-config-mark-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary, #2563eb);
+}
+
+.zone-config-info-icon {
+  color: var(--text-secondary, #64748b);
+  cursor: help;
+}
+
+.zone-config-zone-count-pill {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--primary, #2563eb) 45%, transparent);
+  background: color-mix(in srgb, var(--primary, #2563eb) 8%, transparent);
+  color: var(--text-main, #1e293b);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Video Frame */
+.zone-config-video-frame {
+  position: relative;
+  flex: 1;
+  background: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 324px;
+}
+
+.zone-config-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.85);
+  z-index: 3;
+}
+
+.zone-config-zoom-group,
+.zone-config-video-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-config-overlay-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.zone-config-overlay-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.zone-config-zoom-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8fafc;
+  min-width: 36px;
+  text-align: center;
+}
+
+.zone-config-hide-zones-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.zone-config-hide-zones-btn.active {
+  background: #b91c1c;
+}
+
+.zone-config-hide-zones-btn.active:hover {
+  background: #991b1b;
+}
+
+.zone-config-hide-zones-btn.hidden-state {
+  background: #334155;
+}
+
+.zone-config-hide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.zone-config-video-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zone-config-fullframe-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.zone-config-video-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.zone-config-video-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zone-config-timestamp-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.zone-config-cam-id-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.zone-config-polygon-overlay {
+  position: absolute;
+  inset: 14% 12% 18% 12%;
+  border: 2px solid #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+  border-radius: 6px;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 6px;
+}
+
+.zone-config-polygon-overlay.editable {
+  border-style: dashed;
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.zone-config-polygon-label {
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Right Panel Sub-Tabs (inherits .admin-subtabs-bar / .admin-subtab-btn from AdministrationPage.css) */
+.zone-config-subtabs-bar {
+  margin: -2px -12px 4px -12px;
+  padding: 0 12px;
+}
+
+/* Camera Location Tab */
+.zone-config-location-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zone-config-plan-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zone-config-plan-left,
+.zone-config-plan-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zone-config-plan-label {
+  font-size: 12.5px;
+  color: var(--text-secondary, #64748b);
+}
+
+.zone-config-plan-arrow,
+.zone-config-plan-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-main, #334155);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.zone-config-plan-arrow:hover,
+.zone-config-plan-icon-btn:hover {
+  background: color-mix(in srgb, var(--text-main, #0f172a) 8%, transparent);
+}
+
+.zone-config-plan-icon-btn.active {
+  background: color-mix(in srgb, var(--primary, #2563eb) 14%, transparent);
+  color: var(--primary, #2563eb);
+}
+
+.zone-config-plan-counter,
+.zone-config-plan-zoom-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-main, #0f172a);
+}
+
+.zone-config-plan-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+/* Floorplan Gray Canvas */
+.zone-config-map-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 288px;
+  background: #a3aab4;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+[data-theme-mode="dark"] .zone-config-map-canvas {
+  background: #475569;
+}
+
+.zone-config-map-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 288px;
+  transition: transform 0.2s ease;
+}
+
+.zone-config-upcoming-popover {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card, #ffffff);
+  color: var(--text-main, #1e293b);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: var(--card-shadow, 0 8px 24px rgba(15, 23, 42, 0.16));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 280px;
+  z-index: 5;
+}
+
+.zone-config-upcoming-popover::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--bg-card, #ffffff);
+  border-right: 1px solid var(--border-light, #e2e8f0);
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+}
+
+.zone-config-upcoming-icon {
+  color: #4f46e5;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Map Pins */
+.zone-config-map-pin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+}
+
+.zone-config-map-pin.pin-l1 {
+  top: 40%;
+  left: 50%;
+}
+
+.zone-config-map-pin.pin-l3 {
+  top: 56%;
+  left: 28%;
+}
+
+.zone-config-map-pin.pin-l2 {
+  top: 56%;
+  left: 72%;
+}
+
+.zone-config-map-pin.pin-cam {
+  top: 74%;
+  left: 50%;
+}
+
+.zone-config-pin-head {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.zone-config-pin-head.blue {
+  background: #2563eb;
+}
+
+.zone-config-pin-head.orange {
+  background: #d97706;
+}
+
+.zone-config-pin-tag {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Zones & AI Models Table Tabs (Matching Reference UI) */
+.zone-config-table-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.zone-config-tab-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary, #64748b);
+  font-weight: 500;
+}
+
+.zone-config-count-accent {
+  color: var(--primary, #2563eb);
+  font-weight: 700;
+}
+
+.zone-config-ai-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary, #2563eb);
+}
+
+.zone-config-tab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zone-config-search-wrap {
+  width: 240px;
+  max-width: 100%;
+}
+
+.zone-config-tab-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.zone-config-tab-action-btn.disabled {
+  background: color-mix(in srgb, var(--text-main, #0f172a) 6%, transparent);
+  color: var(--text-muted, #94a3b8);
+  cursor: not-allowed;
+}
+
+.zone-config-tab-action-btn.enabled {
+  background: var(--primary, #2563eb);
+  border-color: var(--primary, #2563eb);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.zone-config-tab-action-btn.enabled:hover {
+  filter: brightness(0.95);
+}
+
+.zone-config-subtable-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  overflow: auto;
+  min-height: 220px;
+}
+
+.zone-config-subtable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.zone-config-type-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-main, #1e293b);
+}
+
+.zone-config-type-swatch {
+  width: 34px;
+  height: 20px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--primary, #2563eb) 45%, transparent);
+  flex-shrink: 0;
+}
+
+.zone-config-empty-cell {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+}
+
+.zone-config-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 16px;
+  color: var(--text-muted, #94a3b8);
+  font-size: 13.5px;
+}
+
+.zone-config-tab-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+  font-size: 13px;
+  color: var(--text-main, #334155);
+}
+
+.zone-config-pager-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.zone-config-rows-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+}
+
+.zone-config-rows-select {
+  border: none;
+  background: transparent;
+  color: var(--text-main, #0f172a);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.zone-config-pager-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zone-config-pager-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed;
+}

@@ -34,6 +34,7 @@ import { Modal } from '../shared/Modal';
 import { Badge } from '../shared/Badge';
 import { TextField } from '../shared/TextField';
 import { Button } from '../shared/Button';
+import { ZoneConfigurationView } from './ZoneConfigurationView';
 import './AdministrationPage.css';
 import '../AccountSettings/AccountSettings.css';
 import '../shared/SharedUI.css';
@@ -982,6 +983,30 @@ export function AdministrationPage({
   const [zoneRowsPerPage, setZoneRowsPerPage] = useState('5');
   const [zoneCurrentPage, setZoneCurrentPage] = useState(1);
   const [zoneSortOrder, setZoneSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [openZoneMenu, setOpenZoneMenu] = useState<{ id: string; top: number; right: number } | null>(null);
+  const [activeZoneConfig, setActiveZoneConfig] = useState<{ record: ZoneRecord; mode: 'view' | 'edit' } | null>(null);
+
+  useEffect(() => {
+    if (!openZoneMenu) return;
+    const handleDocClick = () => setOpenZoneMenu(null);
+    document.addEventListener('click', handleDocClick);
+    return () => document.removeEventListener('click', handleDocClick);
+  }, [openZoneMenu]);
+
+  const handleOpenZoneDetails = (item: ZoneRecord) => {
+    setOpenZoneMenu(null);
+    setActiveZoneConfig({ record: item, mode: 'view' });
+  };
+
+  const handleOpenEditZone = (item: ZoneRecord) => {
+    setOpenZoneMenu(null);
+    setActiveZoneConfig({ record: item, mode: 'edit' });
+  };
+
+  const handleSaveZoneConfig = (updated: ZoneRecord) => {
+    setZoneRecords(prev => prev.map(z => (z.id === updated.id ? updated : z)));
+    setActiveZoneConfig(null);
+  };
 
   const toggleZoneDetection = (id: string) => {
     setZoneRecords(prev => prev.map(item => item.id === id ? { ...item, detectionActive: !item.detectionActive } : item));
@@ -1567,6 +1592,15 @@ export function AdministrationPage({
 
         {/* TAB 2: ZONE MANAGEMENT */}
         {activeTab === 'zone' && (
+          activeZoneConfig ? (
+            <ZoneConfigurationView
+              key={`${activeZoneConfig.record.id}-${activeZoneConfig.mode}`}
+              zoneRecord={activeZoneConfig.record}
+              mode={activeZoneConfig.mode}
+              onBack={() => setActiveZoneConfig(null)}
+              onSaveZone={handleSaveZoneConfig}
+            />
+          ) : (
           <div className="admin-tab-pane">
             {/* Toolbar */}
             <div className="admin-toolbar">
@@ -1664,6 +1698,7 @@ export function AdministrationPage({
                       <th className="admin-th">Zone</th>
                       <th className="admin-th">Use Case</th>
                       <th className="admin-th">Detection Status</th>
+                      <th className="admin-th" style={{ width: '80px', textAlign: 'right' }}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1715,6 +1750,29 @@ export function AdministrationPage({
                               <span className="admin-toggle-slider" />
                             </label>
                           </div>
+                        </td>
+                        <td style={{ textAlign: 'right' }}>
+                          <button
+                            type="button"
+                            className="admin-action-btn admin-btn-dots"
+                            title="Actions"
+                            aria-label={`Actions for ${item.cameraName}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              setOpenZoneMenu(prev =>
+                                prev?.id === item.id
+                                  ? null
+                                  : {
+                                      id: item.id,
+                                      top: rect.bottom + 4,
+                                      right: window.innerWidth - rect.right
+                                    }
+                              );
+                            }}
+                          >
+                            <MoreVertical size={16} />
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -1768,6 +1826,7 @@ export function AdministrationPage({
             </div>
 
           </div>
+          )
         )}
 
         {/* TAB 3: AI MANAGEMENT */}
@@ -3078,6 +3137,36 @@ export function AdministrationPage({
           </div>
         </div>
       </Modal>
+
+      {/* ZONE ACTIONS DROPDOWN MENU */}
+      {openZoneMenu && (() => {
+        const targetZone = zoneRecords.find(z => z.id === openZoneMenu.id);
+        if (!targetZone) return null;
+        return (
+          <div
+            className="admin-zone-actions-menu"
+            style={{ top: openZoneMenu.top, right: openZoneMenu.right }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="admin-zone-actions-item"
+              onClick={() => handleOpenZoneDetails(targetZone)}
+            >
+              <Info size={16} />
+              <span>View Details</span>
+            </button>
+            <button
+              type="button"
+              className="admin-zone-actions-item"
+              onClick={() => handleOpenEditZone(targetZone)}
+            >
+              <Pencil size={16} />
+              <span>Edit Zone</span>
+            </button>
+          </div>
+        );
+      })()}
 
     </div>
   );
